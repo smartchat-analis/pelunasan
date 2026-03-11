@@ -16,14 +16,18 @@ def main():
         os.remove(DB_PATH)
         print(f"[OK] Removed old DB: {DB_PATH}")
 
-    for cmd in STEPS:
+    steps = STEPS.copy()
+    if os.getenv("RUN_SCORING", "0").strip().lower() in {"1", "true", "yes"}:
+        steps.append(["python", "data_prepare4_scoring_classification.py"])
+
+    for cmd in steps:
         print(f"\n[RUN] {' '.join(cmd)}")
         result = subprocess.run(cmd)
         if result.returncode != 0:
             print(f"[ERROR] Step failed: {' '.join(cmd)}")
             sys.exit(result.returncode)
 
-    print("\n[OK] Pipeline finished. Only one business table is used: pelunasan_pairs_final")
+    print("\n[OK] Pipeline finished.")
 
 
 if __name__ == "__main__":

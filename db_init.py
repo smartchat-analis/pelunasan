@@ -2,7 +2,9 @@ import sqlite3
 
 DB_PATH = "chatbot.db"
 
-
+# ============================================================
+# CREATE TABLE
+# ============================================================
 def init_db():
     """
     Initialize a clean, minimal database:
